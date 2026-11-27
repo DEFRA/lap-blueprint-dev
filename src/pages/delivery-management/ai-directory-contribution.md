@@ -7,34 +7,35 @@ group: Reuse and contribution
 
 # How to add your LAP AI artefacts to our Artefact Directory
 
-The Artefact Directory provides a trusted catalogue of AI agents, skills, prompts, accelerators, templates, and supporting artefacts that can be reused across Defra and, where appropriate, the wider government. To maintain quality, consistency, and security, all submissions must follow the review and assurance process set out below.
+The Artefact Directory provides a trusted catalogue of AI agents, skills, prompts, accelerators, templates, and supporting artefacts that can be reused.
+To maintain quality, consistency, and security, all submissions must follow the review and assurance process set out below.
 
 ## Purpose
 
 The review and assurance process ensures that:
 
 - Artefacts are accurate, reusable, and appropriately documented.
-- Content aligns with Defra standards, governance, and best practice.
+- Content aligns with standards, governance, and best practice.
 - Security, compliance, and intellectual property considerations are assessed.
 - Users can be confident that published artefacts have been reviewed and approved.
 - The Artefact Directory remains a trusted source of governed AI assets.
 
 ## Prerequisites
 
-Please proceed with the links and resources below to first make sure your AI Artefacts are compliant with Defra standards
+Please proceed with the links and resources below to first make sure your AI Artefacts are compliant with applicable standards
 
 <details>
-<summary>Does your AI Agent conform to these Defra standards?</summary>
+<summary>Does your AI Agent conform to these standards?</summary>
 
-Before adding a LAP-specific AI Agent to the Artefact Directory, the agent and its supporting solution must comply with Defra’s AI Agent Playbook standards and governance requirements.
+Before adding a LAP-specific AI Agent to the Artefact Directory, the agent and its supporting solution must comply with your AI Agent Playbook standards and governance requirements.
 
-This includes demonstrating that the agent has been designed using the appropriate AI approach, completed the required AI readiness and assurance checks, follows Defra’s Responsible Design Principles, adheres to the Technical Delivery Guidance, and has appropriate governance, ownership, risk management, and oversight arrangements in place.
+This includes demonstrating that the agent has been designed using the appropriate AI approach, completed the required AI readiness and assurance checks, follows your Responsible Design Principles, adheres to the Technical Delivery Guidance, and has appropriate governance, ownership, risk management, and oversight arrangements in place.
 
 Teams are responsible for ensuring their agent is lawful, secure, ethical, transparent, and subject to meaningful human oversight before it is registered within the Artefact Directory. Evidence of compliance with these requirements should be available as part of the onboarding and approval process.
 
 **Required Defra Guidance**
 
-This below resource could be used to conform to Defra software development standards and generally good coding standards that comply with DDTS code quality standards etc.
+This below resource could be used to conform to your software development standards and generally good coding standards that comply with your code quality standards etc.
 
 - [Software Development Standards](https://defra.github.io/software-development-standards/guides/github_copilot/)
 
@@ -185,7 +186,7 @@ Every artefact must have a named owner team. The owner team:
 - responds to issues and change requests
 - tells the LAP AI Innovations Team if they can no longer support it
 
-New artefacts are approved by Defra's AI Capability and Enablement (AICE) team before they appear in the Artefact Directory.
+New artefacts are approved by the LAP AI Innovations team before they appear in the Artefact Directory.
 
 ## Versions
 
@@ -203,7 +204,7 @@ Raise an issue in the [DEFRA AI config examples repository](https://github.com/D
 
 ## Contributions from suppliers
 
-Suppliers can submit new artefacts and improve existing ones. They follow the same review and assurance process as Defra teams. Suppliers must:
+Suppliers can submit new artefacts and improve existing ones. They follow the same review and assurance process as Defra LAP AI Innovation teams. Suppliers must:
 
 - submit through a pull request from a fork of the repository
 - show their organisation as the creator in the Artefact Directory

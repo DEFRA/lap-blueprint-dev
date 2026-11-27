@@ -23,4 +23,4 @@ We are currently populating this roadmap. Check back soon, or contact the LAP AI
 
 ## Who to contact
 
-LAP AI Innovations Team, Defra: [LAP-AI-Innovations@defra.gov.uk](mailto:LAP-AI-Innovations@defra.gov.uk)
+LAP AI Innovations Team: [LAP-AI-Innovations@defra.gov.uk](mailto:LAP-AI-Innovations@defra.gov.uk)

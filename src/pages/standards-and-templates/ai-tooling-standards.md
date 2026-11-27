@@ -62,6 +62,6 @@ A step-by-step guide to using AI-assisted analysis to produce Product Requiremen
 
 ## Get help with GitHub Copilot
 
-Ask the AI Capability and Enablement team about setup, security or how to get the most out of it.
+Ask the LAP AI Innovations team about setup, security or how to get the most out of it.
 
-Email: AICapabilityAndEnablement@defra.gov.uk
+Email: [LAP-AI-Innovations@defra.gov.uk](mailto:LAP-AI-Innovations@defra.gov.uk).

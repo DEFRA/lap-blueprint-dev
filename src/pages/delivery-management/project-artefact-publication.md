@@ -50,7 +50,7 @@ Defra teams must run the LAP PII Screener on any code or files before sharing th
 Pick one access level for each artefact:
 
 - Public – published on the Blueprint for anyone to read
-- Defra only – kept on Defra SharePoint. The Blueprint shows a summary. People in other departments can ask for a copy by email
+- Defra only – kept on Defra systems. The Blueprint shows a summary. People in other departments can ask for a copy by email
 - Restricted – not published. The Blueprint says the artefact exists and who to contact
 
 If you are not sure, choose Defra only. Teams in other departments should follow their own department's rules for publishing information.

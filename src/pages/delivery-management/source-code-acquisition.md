@@ -7,7 +7,7 @@ group: Start-up and feasability
 
 # Source code acquisition
 
-Acquire source code for legacy Defra applications through coordinated ownership checks, approvals, secure transfer, sanitisation, and sign-off. Because legacy applications vary in age, technology, ownership, and hosting, follow the phases and approval routes in this process.
+Acquire source code for your legacy applications through coordinated ownership checks, approvals, secure transfer, sanitisation, and sign-off. Because legacy applications vary in age, technology, ownership, and hosting, follow the phases and approval routes in this process.
 
 ## What you're trying to do
 
@@ -48,10 +48,10 @@ Make sure the following are in place:
 
 - The current source code owner has been identified and located
 - The application has been identified and prioritised for modernisation
-- A Defra GitHub repository is ready to receive the source code
-- You have appropriate access to Defra GitHub (see [GitHub Access](../github-access/) for details)
-- You have access to a dedicated LAP SharePoint for secure code storage
-- You have a Defra laptop or dev container available to run the [PII Screener](../pii-scanning/) (screening must be done locally on Defra infrastructure)
+- A GitHub repository is ready to receive the source code
+- You have appropriate access to GitHub (see [GitHub Access](../github-access/) for details)
+- You have access to a storage area for secure code storage
+- You have a suitable laptop or dev container available to run the [PII Screener](../pii-scanning/) (screening must be done locally on physical infrastructure)
 
 ## Identify and validate the application
 
@@ -60,23 +60,20 @@ Make sure the following are in place:
 Confirm the following with the current application owner or their manager:
 
 - **Application name and scope**: what is the system, and which business area does it serve?
-- **Current hosting and support**: is it hosted by AMS, another supplier, Defra, or on-premises?
+- **Current hosting and support**: is it hosted by AMS, another supplier, or on-premises?
 - **Current source code location**: where is the repository or codebase currently stored?
 - **Modernisation business case**: why is modernisation being pursued, and what outcomes are expected?
 - **Delivery timeline**: when does modernisation need to begin?
 
-If the application is hosted by AMS (Application Management Services), proceed through the AMS validation route below. If it's hosted elsewhere, the approval structure differs, but the overall journey remains similar. Identify a single point of contact with authority to release the code, and obtain their sign-off.
+If the application is hosted by a supplier, proceed through the supplier validation route below. If it's hosted elsewhere, the approval structure differs, but the overall journey remains similar. Identify a single point of contact with authority to release the code, and obtain their sign-off.
 
-### AMS validation (if applicable)
+### Supplier validation (if applicable)
 
-If the application is hosted by AMS:
+If the application is hosted by a supplier:
 
-1. Submit a "Request for a Minor Enhancement" through the Microsoft Form available to Defra users
-2. Ask for confirmation that the application is in-scope for AMS
-3. Request AMS support for source code acquisition in the same submission
-4. This typically takes 1–2 working days
+Contact the LAP AI Innovations team ([LAP-AI-Innovations@defra.gov.uk](mailto:LAP-AI-Innovations@defra.gov.uk) for instructions on how to request this.
 
-Only proceed to seeking formal approvals after AMS confirms the application is in scope. Approval timelines vary, so submit your request early.
+Only proceed to seeking formal approvals after supplier confirms the application is in scope. Approval timelines vary, so submit your request early.
 
 ## Key principles for flexible acquisition
 
@@ -96,7 +93,7 @@ Two separate approval routes run in parallel:
 | Approval type           | Led by                          | What's needed                                                                                                  | Timeline         |
 | ----------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------- |
 | **Business approval**   | Project Manager or Programme PM | The business owner, ALB representative, or programme manager confirms the modernisation is approved and funded | 1–5 working days |
-| **Supplier management** | Project Manager                 | Defra DDTS Supplier Management confirms consent to share the source code with the modernisation team           | 1–3 working days |
+| **Supplier management** | Project Manager                 | Your Supplier Management confirms consent to share the source code with the modernisation team           | 1–3 working days |
 
 Both approvals must be in place before code transfer begins. Because business approval timelines vary significantly, submit it early.
 
@@ -197,9 +194,9 @@ Once IAO approval is in place, set up the new clean repository:
    ```
    git init
    ```
-2. Add your Defra GitHub repository as the remote:
+2. Add your GitHub repository as the remote:
    ```
-   git remote add origin https://github.com/DEFRA/<your-repo>.git
+   git remote add origin https://github.com/<your-repo>.git
    ```
 3. Commit the cleaned source code:
    ```
@@ -214,12 +211,12 @@ Once IAO approval is in place, set up the new clean repository:
 Once the clean code is successfully in GitHub:
 
 5. Mark the original legacy code as read-only (this is done by the owner of the original code) unless a critical issue is discovered that requires returning to the original
-6. Delete the ZIP file from the LAP SharePoint
+6. Delete the ZIP file from the the storage area
 7. Modernisation work can now begin
 
 ## Key governance rules
 
-- **Screen on Defra infrastructure.** Download and scan the code on a Defra laptop so you can run the [personal data screener](../pii-scanning/) locally.
+- **Screen on physical infrastructure.** Download and scan the code on a Defra laptop so you can run the [personal data screener](../pii-scanning/) locally.
 - **Remove version history.** Always delete the `.git` folder and other version history so historic versions containing sensitive data are not carried into the new repository.
 - **Create a clean repository.** Initialise a new repository and push the sanitised source code. Do not reuse the legacy repository or its history.
 - **Screening and IAO approval first.** Both must be complete before the code is used for modernisation or shared more widely.
@@ -248,4 +245,4 @@ Legacy applications vary widely. These principles help navigate that variability
 - For the AMS route: submit a Request for a Minor Enhancement using the Microsoft Form available to Defra users
 - For approvals: the application's business owner and Defra DDTS Supplier Management
 - For personal data sign-off: the Information Asset Owner (IAO)
-- For repository setup: your engineering lead and [Defra's GitHub access standards](https://defra.github.io/software-development-standards/processes/github_access/)
+- For repository setup: your engineering lead and Your GitHub Access Standards

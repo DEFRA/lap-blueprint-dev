@@ -24,4 +24,4 @@ The framework has two parts: a conceptual foundation, known as the Core, and an 
 
 The RMF's public-sector emphasis on safety, fairness and accountability directly mirrors our obligations under the Civil Service Code and Government Digital Service standards.
 
-- [The AI RMF](<https://defra.sharepoint.com/:b:/r/teams/Team1382/Colab_P2/02%20Capgemini%20Collaboration/AI%20Enablement/SOW%20Supporting%20Documents/Artificial%20Intelligence%20Risk%20Management%20Framework%20(AI%20RMF%201.0%20NIST.AI.100-1).pdf?d=w6058d83325c44ed5b8e8e2cc61a38989&csf=1&web=1&e=pxHwoR&isSPOFile=1>)
+Contact the LAP AI Innovations team ([LAP-AI-Innovations@defra.gov.uk](mailto:LAP-AI-Innovations@defra.gov.uk) for instructions on how to request this.
