@@ -4,9 +4,9 @@ title: Animal health case management
 ---
 
 <!-- Provenance: synthesised from the project's PRDs (four clean-room capability
-     specifications) and the rebuilt .NET codebase in the workspace.
+     specifications) and the rebuilt codebase in the workspace.
      Status: In delivery — runnable reference slice. No architecture-requirements
-     document or delivery manifest was present, so the To-be and tech stack are
+     document or delivery manifest was present, so the To-be is
      drawn from the codebase and PRDs alone. Internal note — not rendered on the page. -->
 
 # Animal health case management
@@ -35,18 +35,6 @@ not lost in the move.
 | Service | Animal health case management (customer registration, work scheduling, bTB testing and result review) |
 | Users | Regulatory staff — caseworker, supervisor, regulatory officer, and official veterinarian role types |
 | Status | In delivery — runnable reference slice |
-
-## Tech stack
-
-Grounded in the rebuilt codebase's project and configuration files.
-
-| Layer | Technology |
-|-------|-----------|
-| Front end | Blazor interactive server components, Razor, Bootstrap CSS |
-| Back end / services | ASP.NET Core on .NET 10, C#; REST API controllers; clean-architecture layering (Domain, Application, Infrastructure, Web) with dependency injection |
-| Data | Entity Framework Core with SQL Server; database migrations and reference-data seeding; SQLite used for tests |
-| CI/CD &amp; quality | xUnit test framework; Coverlet code-coverage collection; .NET SDK test tooling |
-| Security &amp; accessibility | Cookie-based authentication; permission-based authorisation; anti-forgery protection; HTTPS redirection and HSTS; centralised problem-details error handling |
 
 ## As-is
 
@@ -101,7 +89,7 @@ The delivery followed a repeatable, clean-room modernisation path:
 3. **Record the gaps honestly.** Items that could not be confirmed from the export (for example large
    interpretation matrices, integration contracts and exact message wording) were recorded as explicit
    open questions rather than guessed.
-4. **Rebuild on clean architecture.** The behaviour was re-implemented as a layered .NET solution with
+4. **Rebuild on clean architecture.** The behaviour was re-implemented as a layered solution with
    the domain model at the core, application services for each capability, infrastructure for
    persistence and integrations, and a web layer for the UI and APIs.
 5. **Bake in the standards.** Permission-based authorisation, validation at the boundary, safe error
@@ -115,12 +103,12 @@ Evidence-based only. Intended benefits that have not yet been measured are marke
 
 | Benefit / outcome | Evidence / metric | Status |
 |-------------------|-------------------|--------|
-| Removed dependence on a proprietary low-code platform for the runtime, UI and data layer | Capabilities rebuilt on a mainstream, open .NET stack with a clean-architecture solution | Achieved |
+| Removed dependence on a proprietary low-code platform for the runtime, UI and data layer | Capabilities rebuilt on a mainstream, open stack with a clean-architecture solution | Achieved |
 | Business logic separated from UI and data, making the service testable and maintainable | Layered Domain/Application/Infrastructure/Web solution; domain rules implemented as plain code | Achieved |
-| Automated regression safety net for the rebuilt behaviour | 95 automated tests across 7 test suites (xUnit), covering business rules, registration, work schedules and TB testing/review | Achieved |
+| Automated regression safety net for the rebuilt behaviour | 95 automated tests across 7 test suites, covering business rules, registration, work schedules and TB testing/review | Achieved |
 | No silent loss of legacy functionality | Four clean-room specifications with per-requirement citations back to the originating legacy artefacts | Achieved |
 | External dependencies decoupled from the domain | Registry sync, correspondence, address lookup and duplicate matching implemented behind transport-agnostic ports | Achieved |
-| Test coverage of at least 90% (line and branch) | Coverage collection is configured (Coverlet); a measured figure was not available in the workspace | To be confirmed |
+| Test coverage of at least 90% (line and branch) | Coverage collection is configured; a measured figure was not available in the workspace | To be confirmed |
 | Accessibility to WCAG 2.2 AA | Intended and designed for; no automated accessibility evidence was present in the workspace | To be confirmed |
 | Continuous integration with automated quality gates | No CI pipeline was present in the workspace | To be confirmed |
 | Reduced licensing and change costs versus the legacy platform | Qualitatively expected from removing the proprietary platform; not yet quantified | To be confirmed |

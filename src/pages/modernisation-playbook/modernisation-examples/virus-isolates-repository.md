@@ -24,7 +24,7 @@ legacy stack, to meet current Defra software development, accessibility and secu
 and to give the laboratory a maintainable platform it can keep improving.
 
 The headline outcome is a like-for-like rebuild of the service onto a current, supported
-platform — .NET 10 and Blazor with Entity Framework Core — with a GOV.UK Design System user
+platform with a GOV.UK Design System user
 interface and an automated test suite that exceeds the 90% coverage target.
 
 | At a glance | |
@@ -33,32 +33,16 @@ interface and an automated test suite that exceeds the 90% coverage target.
 | Users | Laboratory staff acting as isolate managers, isolate viewers, isolate deleters, look-up data managers, report viewers and system administrators |
 | Status | In delivery (proof-of-concept modernisation) |
 
-## Tech stack
-
-Grounded in the rebuilt codebase's project and configuration files, and in the legacy
-source tree for the "before" column.
-
-| Layer | Legacy (as-is) | Modernised (to-be) |
-|-------|----------------|--------------------|
-| Language | VB.NET | C# |
-| Platform | .NET Framework (out of support) | .NET 10 |
-| Front end | ASP.NET Web Forms (`.aspx` / `.ascx`), AjaxControlToolkit, bespoke UI | Blazor (interactive server), GOV.UK Design System Frontend with GDS Transport fonts and the current GOV.UK header and logo |
-| Back end / services | VB.NET class library with in-code business rules and authorisation | Layered .NET solution: an isolated domain project, an infrastructure/services project, and a Blazor web project as the composition root |
-| Data | Hand-written data access over SQL Server stored procedures | Entity Framework Core with a database-independent context, automatic audit stamping and optimistic concurrency; a file-based store for zero-configuration first run |
-| Reporting | Proprietary reporting tool | Operational reports rendered in-application |
-| CI/CD & quality | No automated tests | xUnit and bUnit test suite with coverage collection; deterministic, idempotent seed data |
-| Security & accessibility | Windows authentication, role checks in code, secrets in plain configuration | Windows (Negotiate) authentication with authentication skipped in development; role-based authorisation; WCAG 2.2 AA accessible GOV.UK components (skip link, correct heading order, accessible tables and error summaries) |
-
 ## As-is
 
-The legacy service was a VB.NET application built on ASP.NET Web Forms, targeting an
-out-of-support version of the .NET Framework. It was arranged as two projects: a class library
-holding the domain model, business rules, authorisation checks and all data access, and a Web
-Forms user interface of server-rendered pages and user controls.
+The legacy service was a server-rendered web application built on an out-of-support
+web-forms framework and runtime. It was arranged as two projects: a class library
+holding the domain model, business rules, authorisation checks and all data access, and a
+user interface of server-rendered pages and user controls.
 
 The main characteristics and pain points of the legacy system were:
 
-- **An unsupported, desktop-era web stack.** ASP.NET Web Forms and the legacy .NET Framework are
+- **An unsupported, desktop-era web stack.** The legacy web framework and runtime are
   no longer part of the mainstream, forward-looking platform, which raises long-term
   supportability and security risk.
 - **Tightly coupled data access.** Persistence was handled entirely through hand-written data
@@ -76,7 +60,7 @@ The main characteristics and pain points of the legacy system were:
   laboratory information management system, plus a proprietary reporting tool — all of which tie
   the service to older infrastructure.
 
-The service authenticated users with Windows authentication and applied role-based
+The service authenticated users with network authentication and applied role-based
 authorisation in code, showing or hiding functionality by role.
 
 ## To-be
@@ -85,10 +69,10 @@ The target is a cloud-ready web application that preserves the laboratory's work
 moving to a modern, supported and well-tested platform. Described as an approach and shape
 rather than a deployable design:
 
-- **A single web application** built with .NET 10 and Blazor (interactive server rendering),
+- **A single web application** built on a modern, supported framework with interactive server-side rendering,
   organised using a clean, layered architecture that separates the domain model, the data and
   services layer, and the user interface.
-- **A managed relational data approach** using Entity Framework Core as the data access layer,
+- **A managed relational data approach** using an object-relational mapper as the data access layer,
   with database-independent code so the underlying store can be chosen per environment.
 - **A GOV.UK Design System user interface** so the service is consistent with other government
   services and accessible by default.
@@ -117,11 +101,11 @@ The modernisation followed the Defra Legacy Application Programme path:
    configuration-driven connection strings, structured logging, a health check, and the GOV.UK
    Design System were adopted from the start, with authentication skipped in development so the
    application runs on localhost without additional set-up.
-4. **Rebuilt the application iteratively** onto .NET 10, Blazor and EF Core, porting the legacy
+4. **Rebuilt the application iteratively** onto the new platform, porting the legacy
    business rules into an isolated domain layer and re-creating each screen as a GOV.UK Design
    System page.
-5. **Added an automated test suite** using xUnit for the domain and services and bUnit for the
-   Blazor components, with end-to-end tests exercising the whole application, and measured
+5. **Added an automated test suite** covering the domain, services and
+   user-interface components, with end-to-end tests exercising the whole application, and measured
    coverage against the 90% target.
 
 ## Benefits, outcomes and success metrics
@@ -130,9 +114,9 @@ Evidence-based outcomes of the modernisation are shown below.
 
 | Benefit / outcome | Evidence / metric | Status |
 |-------------------|-------------------|--------|
-| Moved off an unsupported stack onto a current, supported platform | All projects target .NET 10; the web project is a Blazor web app; persistence uses Entity Framework Core | Achieved |
-| Automated test coverage introduced where there was none | Coverage report shows 91.9% line coverage (2,169 of 2,359 lines) across the domain, infrastructure and web assemblies, exceeding the 90% target; the project reports a suite of 147 xUnit and bUnit tests | Achieved |
-| Standards-compliant, accessible user interface | GOV.UK Design System Frontend with GDS Transport fonts and the current GOV.UK header verified in the codebase; GDS components provide WCAG 2.2 AA features (skip link, heading order, accessible tables and error summaries) | Achieved |
+| Moved off an unsupported stack onto a current, supported platform | All projects target a current, supported runtime and web framework, with persistence through a modern object-relational mapper | Achieved |
+| Automated test coverage introduced where there was none | Coverage report shows 91.9% line coverage (2,169 of 2,359 lines) across the domain, infrastructure and web assemblies, exceeding the 90% target; the project reports a suite of 147 automated tests | Achieved |
+| Standards-compliant, accessible user interface | GOV.UK Design System with GDS Transport fonts and the current GOV.UK header verified in the codebase; GDS components provide WCAG 2.2 AA features (skip link, heading order, accessible tables and error summaries) | Achieved |
 | Business rules preserved during migration | Legacy rules (AV number validation, nomenclature, search validation, concurrency, deletion guards) ported into an isolated, unit-tested domain layer | Achieved |
 | Simpler, safer local development | Authentication is skipped in development and the database is created and seeded automatically on first run | Achieved |
 

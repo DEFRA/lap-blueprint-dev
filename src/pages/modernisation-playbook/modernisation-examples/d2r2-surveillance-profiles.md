@@ -5,13 +5,13 @@ title: D2R2 (Surveillance Profiles)
 
 <!-- Provenance: synthesised from the project's Product Requirements Document
      (docs/specs/PRD.md), the legacy parity gap analysis and gap-closure iteration
-     spec, the PDF-rendering note, and the rebuilt codebase (README, the .NET
-     project files and the web project's package.json).
+     spec, the PDF-rendering note, and the rebuilt codebase (README and
+     project files).
      The legacy source tree was not available in this workspace; the As-is is
      reconstructed from the PRD and the parity gap analysis rather than read from
      legacy code.
      An architecture requirements document was not available at the time of writing;
-     the To-be and Tech stack are drawn from the PRD, README and the actual codebase
+     the To-be is drawn from the PRD, README and the actual codebase
      files, and deliberately exclude service-tier and infrastructure detail.
      Status: In delivery (PDF pipeline is a working proof of concept; identity
      integration is deferred to a later iteration; feature-parity gaps remain).
@@ -37,7 +37,7 @@ supportability, security and accessibility risk and made the service hard to cha
 safely.
 
 The headline outcome is a like-for-like rebuild of the core service onto a
-current, supported platform — .NET 10 and Blazor with Entity Framework Core — with a
+current, supported platform with a
 GOV.UK Design System interface and an automated test suite whose line coverage
 exceeds the 90% Defra target.
 
@@ -48,29 +48,13 @@ exceeds the 90% Defra target.
 | Users | Internal profile editors and policy users, external technical, policy and veterinary-advice authors and reviewers, administrators, and public read-only visitors |
 | Status | In delivery |
 
-## Tech stack
-
-Grounded in the rebuilt codebase's project and configuration files, and in the
-PRD and parity analysis for the "before" column.
-
-| Layer | Legacy (as-is) | Modernised (to-be) |
-|-------|----------------|--------------------|
-| Language | Mixed VB.NET and C# | C# |
-| Platform | .NET Framework (out of support) | .NET 10 |
-| Front end | ASP.NET Web Forms with a proprietary UI toolkit and bespoke screens | Blazor (interactive server) with the GOV.UK Design System Frontend, GDS Transport fonts and the current GOV.UK header |
-| Back end / services | CSLA business objects and older service technologies | Layered .NET solution: an isolated domain project, an application services project, an infrastructure project and a Blazor web project as the composition root |
-| Data | SQL Server with much behaviour in stored procedures (around 50 tables and 137 stored procedures) | Entity Framework Core over SQL Server with code-first migrations applied on startup and deterministic seed data |
-| Reporting | Proprietary end-of-life PDF component | Pluggable report renderer: GDS-styled HTML converted to PDF with headless Chromium, with a built-in text renderer as a graceful fallback |
-| CI/CD & quality | No automated tests | xUnit and bUnit test suite with coverage collection via coverlet; migrations and startup glue excluded from coverage |
-| Security & accessibility | Forms authentication (external) and Windows authentication (internal), non-standard UI | Authentication bypassed in development, with Gov.UK One Login / Customer Identity Management (external) and Entra ID (internal) as the target; role-based access; WCAG 2.2 AA accessible GOV.UK components with a published accessibility statement |
-
 ## As-is
 
-The legacy D2R2 was a mixed VB.NET and C# web application built on ASP.NET Web Forms,
-running on an out-of-support version of the .NET Framework. Its business logic sat in a
-CSLA business-object layer, it exposed services over older service technologies, and it
+The legacy D2R2 was a multi-language, server-rendered web application built on an
+out-of-support web framework. Its business logic sat in a
+third-party business-object layer, it exposed services over older service technologies, and it
 used a proprietary third-party user-interface toolkit and a proprietary reporting
-component to produce its disease reports. The data lived in a large SQL Server database
+component to produce its disease reports. The data lived in a large relational database
 of around 50 tables with roughly 137 stored procedures, so a great deal of the
 behaviour was held in the database rather than in testable application code.
 
@@ -80,8 +64,8 @@ behaviour was held in the database rather than in testable application code.
 
 The main characteristics and pain points of the legacy system were:
 
-- **An unsupported, desktop-era web stack.** ASP.NET Web Forms and the legacy .NET
-  Framework are no longer part of the forward-looking platform, raising long-term
+- **An unsupported, desktop-era web stack.** The legacy web framework and runtime
+  are no longer part of the forward-looking platform, raising long-term
   supportability and security risk.
 - **End-of-life third-party components.** The service depended on proprietary
   components for its user interface, business objects and PDF reporting that are at or
@@ -93,7 +77,7 @@ The main characteristics and pain points of the legacy system were:
   Design System, so consistency with other government services and accessibility to
   current standards were not assured.
 - **Legacy authentication.** External users signed in through forms-based
-  authentication and internal users through Windows authentication, neither of which
+  authentication and internal users through network authentication, neither of which
   aligns with the current cross-government identity approach.
 
 ## To-be
@@ -103,20 +87,20 @@ role model and business logic, while moving to a modern, supported and well-test
 platform. It is described here as an approach and shape rather than a deployable
 design:
 
-- **A single web application** built with .NET 10 and Blazor (interactive server
-  rendering), organised as a clean, layered architecture that separates the domain
+- **A single web application** built on a modern, supported framework with interactive
+  server-side rendering, organised as a clean, layered architecture that separates the domain
   model, the application services, the data and infrastructure layer, and the user
   interface.
-- **A managed relational data approach** using Entity Framework Core with code-first
+- **A managed relational data approach** using an object-relational mapper with code-first
   migrations, so the schema is versioned in the codebase and applied automatically, and
   the behaviour that used to live in stored procedures is moved into testable
   application and domain code.
 - **A GOV.UK Design System user interface** so the service is consistent with other
   government services and accessible by default, targeting WCAG 2.2 AA with a published
   accessibility statement.
-- **Modern identity as a strategic goal.** External sign-in is intended to use Gov.UK
-  One Login brokered through Defra Customer Identity Management, and internal sign-in to
-  use Defra Entra ID, replacing the legacy forms and Windows authentication. This
+- **Modern identity as a strategic goal.** External sign-in is intended to use the
+  cross-government identity service brokered through Defra's customer identity service, and internal sign-in to
+  use Defra's corporate identity provider, replacing the legacy forms and network authentication. This
   identity integration is not yet built (see *Steps taken*).
 - **Non-functional goals baked in:** security by design, accessibility as an acceptance
   criterion, automated testing above the 90% coverage target, structured logging, and
@@ -142,20 +126,20 @@ The modernisation followed the Defra Legacy Application Programme path:
    accessibility to WCAG 2.2 AA. Authentication is bypassed in development so the
    application runs on localhost without additional set-up, with a banner making the
    bypass explicit.
-4. **Rebuilt the application iteratively** onto .NET 10, Blazor and EF Core, porting the
+4. **Rebuilt the application iteratively** onto the new platform, porting the
    metadata-driven profile content model, the species prioritisation and ranking maths,
    and the review workflow into an isolated domain and application layer, and
    re-creating each screen as a GOV.UK Design System page. Iterations are driven by a
    gap-closure specification that works remaining parity items in priority order.
 5. **Replaced the end-of-life PDF reporting component with a pluggable renderer.** A
-   proof-of-concept pipeline composes GDS-styled HTML and converts it to PDF with
-   headless Chromium, embedding GDS Transport fonts, and degrades gracefully to a
+   proof-of-concept pipeline composes GDS-styled HTML and converts it to PDF with a
+   headless browser, embedding GDS Transport fonts, and degrades gracefully to a
    built-in text renderer where a browser is not available.
-6. **Added an automated test suite** using xUnit for the domain and application services
-   and bUnit for the Blazor components, and measured coverage against the 90% target.
+6. **Added an automated test suite** covering the domain and application services
+   and the user-interface components, and measured coverage against the 90% target.
 
 Remaining delivery work, tracked in the gap-closure specification, includes building the
-Gov.UK One Login, Customer Identity Management and Entra ID identity integration
+external and internal identity integration
 (deferred this iteration because the identity providers were not yet available), and
 closing known feature-parity gaps — most notably the depth of the profile section
 editor (scientific and legislative references, further-information sources,
@@ -169,11 +153,11 @@ Only benefits that are achieved and evidenced are listed below.
 
 | Benefit / outcome | Evidence / metric | Status |
 |-------------------|-------------------|--------|
-| Moved the core service off an unsupported stack and off end-of-life third-party components onto a current, supported platform | All projects target .NET 10; the web project is a Blazor web app using Entity Framework Core; the end-of-life proprietary PDF component is replaced by a pluggable renderer | Achieved |
-| Automated test coverage introduced where the legacy system had none | Reported line coverage of about 96% overall, with every assembly at or above the 90% Defra target, across a large xUnit and bUnit test suite spanning the domain, application, infrastructure and web assemblies | Achieved |
-| Standards-compliant, accessible user interface | GOV.UK Design System Frontend (govuk-frontend 6.x) with GDS Transport fonts and the current GOV.UK header, built to WCAG 2.2 AA with a published accessibility statement | Achieved |
+| Moved the core service off an unsupported stack and off end-of-life third-party components onto a current, supported platform | All projects target a current, supported runtime and framework with a modern object-relational mapper; the end-of-life proprietary PDF component is replaced by a pluggable renderer | Achieved |
+| Automated test coverage introduced where the legacy system had none | Reported line coverage of about 96% overall, with every assembly at or above the 90% Defra target, across a large automated test suite spanning the domain, application, infrastructure and web assemblies | Achieved |
+| Standards-compliant, accessible user interface | GOV.UK Design System with GDS Transport fonts and the current GOV.UK header, built to WCAG 2.2 AA with a published accessibility statement | Achieved |
 | Database behaviour moved into testable code | The metadata-driven profile content model, species prioritisation and ranking maths, and the review workflow are implemented as unit-tested domain and application code rather than stored procedures | Achieved |
-| Restyleable, print-accurate reporting proven | A working proof-of-concept pipeline renders GDS-styled HTML to PDF with headless Chromium and embedded GDS Transport fonts, replacing the legacy proprietary PDF component | Achieved |
+| Restyleable, print-accurate reporting proven | A working proof-of-concept pipeline renders GDS-styled HTML to PDF with a headless browser and embedded GDS Transport fonts, replacing the legacy proprietary PDF component | Achieved |
 | Simpler, safer local development | Authentication is bypassed in development and the database schema is migrated and seeded automatically on first run, so a new environment needs only a connection string | Achieved |
 
 ### Lessons for reuse
