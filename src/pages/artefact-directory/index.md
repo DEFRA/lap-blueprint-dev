@@ -95,14 +95,6 @@ Each entry links to its published definition, which you can copy into your own r
 <td class="govuk-table__cell">Any</td>
 <td class="govuk-table__cell">Extracts ubiquitous language, bounded contexts, subdomains, and context maps from legacy application evidence.</td>
 </tr>
-<tr class="govuk-table__row" data-type="Agent" data-status="Pilot" data-tech="Azure,AWS">
-<td class="govuk-table__cell"><a class="govuk-link" href="https://defra.github.io/defra-ai-config-examples/pages/agents/lap-gitHub-copilot/lap-innovation-cloud-tier-architect.agent">Cloud Tier Architect</a></td>
-<td class="govuk-table__cell">LAP Innovation</td>
-<td class="govuk-table__cell">Agent</td>
-<td class="govuk-table__cell">Pilot</td>
-<td class="govuk-table__cell">Azure, AWS</td>
-<td class="govuk-table__cell">Applies Defra CCoE cloud service-tier requirements to the product requirements and architecture.</td>
-</tr>
 <tr class="govuk-table__row" data-type="Agent" data-status="Pilot" data-tech="">
 <td class="govuk-table__cell"><a class="govuk-link" href="https://defra.github.io/defra-ai-config-examples/pages/agents/lap-gitHub-copilot/lap-innovation-completeness-auditor.agent">Completeness Auditor</a></td>
 <td class="govuk-table__cell">LAP Innovation</td>
@@ -270,14 +262,6 @@ Each entry links to its published definition, which you can copy into your own r
 <td class="govuk-table__cell">Pilot</td>
 <td class="govuk-table__cell">Any</td>
 <td class="govuk-table__cell">Guidance for creating architecture outputs during LAP modernisation. Download as a ZIP.</td>
-</tr>
-<tr class="govuk-table__row" data-type="Skill" data-status="Pilot" data-tech="Azure,AWS">
-<td class="govuk-table__cell"><a class="govuk-link" href="https://defra.github.io/defra-ai-config-examples/pages/skills/lap-gitHub-copilot/cloud-tier-requirements.zip">Cloud Tier Requirements</a></td>
-<td class="govuk-table__cell">LAP Innovation</td>
-<td class="govuk-table__cell">Skill</td>
-<td class="govuk-table__cell">Pilot</td>
-<td class="govuk-table__cell">Azure, AWS</td>
-<td class="govuk-table__cell">Cloud platform and service-tier requirements for LAP architecture work. Download as a ZIP.</td>
 </tr>
 <tr class="govuk-table__row" data-type="Skill" data-status="Pilot" data-tech="">
 <td class="govuk-table__cell"><a class="govuk-link" href="https://defra.github.io/defra-ai-config-examples/pages/skills/lap-gitHub-copilot/curate-transcript.zip">Curate Transcript</a></td>
