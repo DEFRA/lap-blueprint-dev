@@ -23,7 +23,7 @@ The headline outcome: the operational returns-and-billing core has been rebuilt 
 | Users | Environment Agency hazardous-waste support staff (internal); waste-site operators submit returns by email but do not log in |
 | Status | In delivery |
 
-## As-is
+## As-was
 
 The legacy service was an enterprise application hosted on a proprietary application server, backed by a proprietary relational database with a large operational schema (dozens of tables, materialised views, sequences and database triggers) and a separate reporting data warehouse feeding a commercial business-intelligence tool. Staff used a thin-client web front end rendered by the application server; operators submitted returns as structured XML attachments to a monitored mailbox, which were picked up, authenticated per message, validated and processed through an internal messaging pipeline. Documents such as acknowledgement and rejection letters were produced through a separate print-formatting pipeline, and billing was exported as files to a central billing system.
 
@@ -35,7 +35,7 @@ The main pain points that drove modernisation were:
 - **A front end that pre-dated current government accessibility and design standards.**
 - **Tight coupling to shared platform components and external services**, which made the service hard to evolve independently.
 
-## To-be
+## The current state
 
 The target is a cloud-ready web application, not a like-for-like re-hosting. Its shape is:
 

@@ -42,7 +42,7 @@ tests.
 | Users | Programme Managers, Resource Managers, Lab Services Managers, Finance and Budget Analysts, Management Accountants, Administrators, Standard Users |
 | Status | In delivery |
 
-## As-is
+## As-was
 
 FPS was a desktop database application with its business logic embedded in macro code
 behind form-based screens. The user interface and the calculations were tightly
@@ -62,7 +62,7 @@ Key pain points:
 - **Hard to maintain** — logic tied to UI event handlers, with no separation of concerns.
 - **No observability** — no structured logging, telemetry or real audit trail.
 
-## To-be
+## The current state
 
 The target is a cloud-hosted web application, reached from any supported
 browser and backed by a managed relational database. Infrastructure is defined as

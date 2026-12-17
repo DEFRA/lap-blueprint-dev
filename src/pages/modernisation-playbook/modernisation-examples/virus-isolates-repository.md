@@ -33,7 +33,7 @@ interface and an automated test suite that exceeds the 90% coverage target.
 | Users | Laboratory staff acting as isolate managers, isolate viewers, isolate deleters, look-up data managers, report viewers and system administrators |
 | Status | In delivery (proof-of-concept modernisation) |
 
-## As-is
+## As-was
 
 The legacy service was a server-rendered web application built on an out-of-support
 web-forms framework and runtime. It was arranged as two projects: a class library
@@ -63,7 +63,7 @@ The main characteristics and pain points of the legacy system were:
 The service authenticated users with network authentication and applied role-based
 authorisation in code, showing or hiding functionality by role.
 
-## To-be
+## The current state
 
 The target is a cloud-ready web application that preserves the laboratory's workflows while
 moving to a modern, supported and well-tested platform. Described as an approach and shape

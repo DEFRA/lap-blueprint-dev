@@ -48,7 +48,7 @@ exceeds the 90% Defra target.
 | Users | Internal profile editors and policy users, external technical, policy and veterinary-advice authors and reviewers, administrators, and public read-only visitors |
 | Status | In delivery |
 
-## As-is
+## As-was
 
 The legacy D2R2 was a multi-language, server-rendered web application built on an
 out-of-support web framework. Its business logic sat in a
@@ -57,10 +57,6 @@ used a proprietary third-party user-interface toolkit and a proprietary reportin
 component to produce its disease reports. The data lived in a large relational database
 of around 50 tables with roughly 137 stored procedures, so a great deal of the
 behaviour was held in the database rather than in testable application code.
-
-> The legacy source was not available in this workspace. This "before" picture is
-> reconstructed from the project's Product Requirements Document and parity analysis
-> rather than read directly from the legacy code.
 
 The main characteristics and pain points of the legacy system were:
 
@@ -80,7 +76,7 @@ The main characteristics and pain points of the legacy system were:
   authentication and internal users through network authentication, neither of which
   aligns with the current cross-government identity approach.
 
-## To-be
+## The current state
 
 The target is a cloud-ready web application that preserves D2R2's workflows, user and
 role model and business logic, while moving to a modern, supported and well-tested
@@ -100,8 +96,8 @@ design:
   accessibility statement.
 - **Modern identity as a strategic goal.** External sign-in is intended to use the
   cross-government identity service brokered through Defra's customer identity service, and internal sign-in to
-  use Defra's corporate identity provider, replacing the legacy forms and network authentication. This
-  identity integration is not yet built (see *Steps taken*).
+  use Defra's corporate identity provider, replacing the legacy forms and network authentication.
+
 - **Non-functional goals baked in:** security by design, accessibility as an acceptance
   criterion, automated testing above the 90% coverage target, structured logging, and
   deterministic seed data for a useful first-run experience.

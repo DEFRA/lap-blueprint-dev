@@ -46,7 +46,7 @@ automated tests.
 | Users | Internal APHA staff (contracts, scheme, scheduling, assessor, results sign-off, test consultant, support and administrator roles) and external participating laboratories (participant and viewer roles) |
 | Status | In delivery |
 
-## As-is
+## As-was
 
 PT-LIMS was a pair of web portals — an internal portal for APHA staff and an external
 portal for participating laboratories — built on an older web-forms
@@ -71,7 +71,7 @@ Key pain points that drove the modernisation:
 - **Fragmented background processing** — separate background services for email and
   retention added operational overhead and were awkward to observe.
 
-## To-be
+## The current state
 
 The target is a cloud-hosted web application, reached from a supported browser
 and backed by a managed relational database. The domain and business rules are

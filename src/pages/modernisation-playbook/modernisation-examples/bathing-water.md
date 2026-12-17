@@ -41,7 +41,7 @@ production replacement is still in delivery.
 | Users | EA Marine Modellers; EA FEWS Administrators |
 | Status | Proof of concept |
 
-## As-is
+## As-was
 
 The legacy system was not a single application but a collection of loosely coupled
 desktop tools held together by manual processes.
@@ -79,7 +79,7 @@ prior statistical analysis had demonstrated a 35% improvement in forecast accura
 the rainfall-threshold method that MLR models are intended to replace (source: BWQFS
 PRD, Section 1).
 
-## To-be
+## The current state
 
 The target is a cloud-ready web application that allows an EA Marine Modeller to run the
 full annual model-build cycle — data readiness check, predictor computation, MLR model

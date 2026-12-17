@@ -37,7 +37,7 @@ The main constraints that drove modernisation were:
 
 The legacy source was available and was read directly to establish this picture. The service handles submissions between veterinary practices and the national laboratory, so avoiding any loss of function during the rebuild was the primary constraint.
 
-## To-be
+## The current state
 
 The target is a cloud-hosted web application built on a modern, supported stack, with the same user journeys and administrative capability as the legacy service but with the constraints above removed. The shape of the target state is:
 

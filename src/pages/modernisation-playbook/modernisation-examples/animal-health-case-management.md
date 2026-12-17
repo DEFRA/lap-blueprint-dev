@@ -36,7 +36,7 @@ not lost in the move.
 | Users | Regulatory staff — caseworker, supervisor, regulatory officer, and official veterinarian role types |
 | Status | In delivery — runnable reference slice |
 
-## As-is
+## As-was
 
 The legacy service ran on a proprietary low-code BPM and case-management rules platform. Its
 defining characteristics — and the pain points that drove modernisation — were:
@@ -57,7 +57,7 @@ defining characteristics — and the pain points that drove modernisation — we
 The legacy technology and its weaknesses are described here in general terms only, because the legacy
 system may still be live.
 
-## To-be
+## The current state
 
 The target state is a conventional, cloud-hostable web application built to mainstream enterprise
 patterns, described here as an approach and shape rather than a deployable design:
