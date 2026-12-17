@@ -11,7 +11,7 @@ title: Animal Disease Testing Service
 
 ## Project summary
 
-The Animal Disease Testing Service (ADTS, known internally as "VICTOR") is the digital front door through which private veterinary practices build, price, submit and track animal disease-testing submissions to the national laboratory service. Practice users work through an eight-step submission wizard — client details, animal details, clinical history and samples, test selection, basket review, delivery, review and confirm, and print documents — before the completed submission is sent to an external laboratory information management system (LIMS). The service also lets administrators manage practices, users, reference data and security policy.
+The Animal Disease Testing Service is the digital front door through which private veterinary practices build, price, submit and track animal disease-testing submissions to the national laboratory service. Practice users work through an eight-step submission wizard — client details, animal details, clinical history and samples, test selection, basket review, delivery, review and confirm, and print documents — before the completed submission is sent to an external laboratory information management system (LIMS). The service also lets administrators manage practices, users, reference data and security policy.
 
 The service was modernised because it ran on an ageing web framework and database, with several maintainability and security constraints: submission state was stored as a serialised code object rather than as structured data, the database declared no foreign-key constraints, and security controls and secrets were woven into bespoke application code. These made the system costly to change and hard to assure.
 
@@ -19,11 +19,11 @@ The headline outcome is a like-for-like rebuild on a modern, supported stack tha
 
 | At a glance | |
 |-------------|--|
-| Service | Animal Disease Testing Service (ADTS / "VICTOR") |
+| Service | Animal Disease Testing Service |
 | Users | Veterinary-practice users, practice administrators, and central system administrators |
 | Status | In delivery |
 
-## As-is
+## As-was
 
 The legacy service was a server-rendered web application built on an out-of-support web framework, using a model-view-controller pattern and backed by a relational database. Authentication and authorisation used a third-party role-and-permission library, and integration with the external laboratory system was made across a set of laboratory API endpoints.
 
